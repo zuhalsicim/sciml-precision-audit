@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sciml-precision-audit"
-version = "0.2.1"
+version = "0.2.2"
 description = "Numerical invariant auditing, layer-group quantization attribution, and selective fp32 guards for scientific machine learning surrogates."
 readme = "README.md"
 license = "Apache-2.0"
@@ -73,5 +73,5 @@ select = ["E", "F", "I", "ARG", "BLE"]
 paths = ["src/sciml_precision_audit", "tests"]
 exclude = [".venv"]
 min_confidence = 60
-# nn.Module hooks. PyTorch calls them; this package does not name them.
-ignore_names = ["forward", "extra_repr"]
+# nn.Module hooks (PyTorch) and PEP 562 module hooks (Python).
+ignore_names = ["forward", "extra_repr", "__getattr__", "__dir__"]

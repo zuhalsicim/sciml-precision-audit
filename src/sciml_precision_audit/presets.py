@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Mapping, Sequence, Tuple
 import torch
 import torch.nn as nn
 
+from ._constants import AVAILABLE_PRESETS
 from .guard import (
     QuantizedLinear,
     quantize_linear_module,
@@ -23,7 +24,6 @@ from .invariants import RankingFidelityReport, ranking_fidelity_audit
 ESM2_8M_MODEL_ID = "facebook/esm2_t6_8M_UR50D"
 # Kept in fp32 by run_esm2_8m_preset and printed by format_esm2_preset_report.
 ESM2_FP32_GUARD_PREFIXES: Tuple[str, ...] = ("lm_head", "esm.contact_head")
-AVAILABLE_PRESETS = ("esm2-8m",)
 
 
 @dataclass(frozen=True)

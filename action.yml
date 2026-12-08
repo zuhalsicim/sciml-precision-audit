@@ -1,0 +1,130 @@
+name: "SciML Precision Audit Gate"
+author: "Zuhal Karadavut (ZuhalSicim)"
+description: "CI gate for scientific ML surrogates: checks sweep monotonicity, plateaus, and ranking fidelity against fp32 references."
+branding:
+  icon: "activity"
+  color: "blue"
+
+inputs:
+  audit-json:
+    description: "Path to a JSON file containing sweep and/or ranking arrays (required when mode is json)."
+    required: false
+    default: ""
+  mode:
+    description: "Audit mode: json (runs without PyTorch) or demo (runs the built-in PyTorch surrogate demo)."
+    required: false
+    default: "json"
+  max-monotonicity-violations:
+    description: "Maximum allowed monotonicity violations on the sweep."
+    required: false
+    default: "0"
+  max-plateaus:
+    description: "Maximum allowed zero-step plateaus on the sweep."
+    required: false
+    default: "0"
+  max-drift:
+    description: "Optional maximum allowed pointwise absolute drift on the sweep."
+    required: false
+    default: ""
+  min-kendall-tau:
+    description: "Minimum required tie-adjusted Kendall tau-b for ranking fidelity."
+    required: false
+    default: "0.95"
+  require-top1:
+    description: "Require the candidate top-1 ranked item to match the fp32 reference (true or false)."
+    required: false
+    default: "true"
+  fail-on-violation:
+    description: "Exit non-zero when any invariant threshold fails (true or false)."
+    required: false
+    default: "true"
+
+outputs:
+  status:
+    description: "Gate status: pass or fail."
+    value: ${{ steps.audit.outputs.status }}
+  passed:
+    description: "Boolean string indicating whether all thresholds passed (true or false)."
+    value: ${{ steps.audit.outputs.passed }}
+  monotonicity_violations:
+    description: "Count of monotonicity direction reversals on the sweep, or empty when no sweep was audited."
+    value: ${{ steps.audit.outputs.monotonicity_violations }}
+  plateau_count:
+    description: "Count of zero-step plateaus on the sweep, or empty when no sweep was audited."
+    value: ${{ steps.audit.outputs.plateau_count }}
+  kendall_tau:
+    description: "Tie-adjusted Kendall tau-b on the ranking, or empty when no ranking was audited."
+    value: ${{ steps.audit.outputs.kendall_tau }}
+  top1_preserved:
+    description: "Whether the candidate top-1 set stayed inside the fp32 top-1 set (true or false), or empty."
+    value: ${{ steps.audit.outputs.top1_preserved }}
+  summary:
+    description: "Single-line summary of the audit gate outcome."
+    value: ${{ steps.audit.outputs.summary }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: audit
+      name: Run SciML Precision Audit Gate
+      shell: bash
+      env:
+        SPA_ACTION_PATH: ${{ github.action_path }}
+        SPA_AUDIT_JSON: ${{ inputs.audit-json }}
+        SPA_MODE: ${{ inputs.mode }}
+        SPA_MAX_VIOLATIONS: ${{ inputs.max-monotonicity-violations }}
+        SPA_MAX_PLATEAUS: ${{ inputs.max-plateaus }}
+        SPA_MAX_DRIFT: ${{ inputs.max-drift }}
+        SPA_MIN_KENDALL_TAU: ${{ inputs.min-kendall-tau }}
+        SPA_REQUIRE_TOP1: ${{ inputs.require-top1 }}
+        SPA_FAIL_ON_VIOLATION: ${{ inputs.fail-on-violation }}
+      run: |
+        set -euo pipefail
+        args=()
+        if [[ "$SPA_MODE" == "json" ]]; then
+          if [[ -z "$SPA_AUDIT_JSON" ]]; then
+            echo "Error: input 'audit-json' is required when mode is 'json'." >&2
+            exit 1
+          fi
+          args+=(--audit-json "$SPA_AUDIT_JSON")
+        elif [[ "$SPA_MODE" == "demo" ]]; then
+          if ! python3 -c "import torch" >/dev/null 2>&1; then
+            python3 -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          fi
+          args+=(--demo)
+        else
+          echo "Error: input 'mode' must be 'json' or 'demo', got '$SPA_MODE'." >&2
+          exit 1
+        fi
+
+        args+=(
+          --max-monotonicity-violations "$SPA_MAX_VIOLATIONS"
+          --max-plateaus "$SPA_MAX_PLATEAUS"
+          --min-kendall-tau "$SPA_MIN_KENDALL_TAU"
+        )
+
+        if [[ -n "$SPA_MAX_DRIFT" ]]; then
+          args+=(--max-drift "$SPA_MAX_DRIFT")
+        fi
+
+        if [[ "$SPA_REQUIRE_TOP1" == "true" ]]; then
+          args+=(--require-top1)
+        elif [[ "$SPA_REQUIRE_TOP1" == "false" ]]; then
+          args+=(--no-require-top1)
+        else
+          echo "Error: input 'require-top1' must be 'true' or 'false', got '$SPA_REQUIRE_TOP1'." >&2
+          exit 1
+        fi
+
+        if [[ "$SPA_FAIL_ON_VIOLATION" == "true" ]]; then
+          args+=(--fail-on-violation)
+        elif [[ "$SPA_FAIL_ON_VIOLATION" == "false" ]]; then
+          args+=(--warn-only)
+        else
+          echo "Error: input 'fail-on-violation' must be 'true' or 'false', got '$SPA_FAIL_ON_VIOLATION'." >&2
+          exit 1
+        fi
+
+        args+=(--github-output --github-step-summary)
+
+        PYTHONPATH="$SPA_ACTION_PATH/src${PYTHONPATH:+:$PYTHONPATH}" python3 -m sciml_precision_audit.cli "${args[@]}"

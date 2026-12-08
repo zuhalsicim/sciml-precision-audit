@@ -58,3 +58,115 @@ jobs:
 
       - name: Verify source and wheel build
         run: python -m build
+
+  action-dogfood:
+    name: Action Dogfood
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Create passing and failing audit fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat <<'EOF' > "$RUNNER_TEMP/pass.json"
+          {
+            "sweep": {
+              "x": [0.68, 0.72, 0.76, 0.80],
+              "fp32": [0.012, 0.018, 0.031, 0.054],
+              "quantized": [0.0125, 0.0185, 0.0315, 0.0545]
+            },
+            "ranking": {
+              "fp32": [0.10, 0.20, 0.30, 0.40],
+              "quantized": [0.11, 0.21, 0.31, 0.41]
+            }
+          }
+          EOF
+          cat <<'EOF' > "$RUNNER_TEMP/fail.json"
+          {
+            "sweep": {
+              "x": [0.68, 0.72, 0.76, 0.80, 0.84],
+              "fp32": [0.010, 0.020, 0.030, 0.050, 0.070],
+              "quantized": [0.010, 0.020, 0.020, 0.015, 0.065]
+            },
+            "ranking": {
+              "fp32": [0.10, 0.20, 0.30, 0.40],
+              "quantized": [0.25, 0.12, 0.45, 0.35]
+            }
+          }
+          EOF
+
+      - id: pass_case
+        name: Run action on passing fixture
+        uses: ./
+        with:
+          audit-json: ${{ runner.temp }}/pass.json
+          max-drift: "0.01"
+
+      - name: Verify passing fixture outputs
+        shell: bash
+        env:
+          OUT_STATUS: ${{ steps.pass_case.outputs.status }}
+          OUT_PASSED: ${{ steps.pass_case.outputs.passed }}
+          OUT_VIOLATIONS: ${{ steps.pass_case.outputs.monotonicity_violations }}
+          OUT_PLATEAUS: ${{ steps.pass_case.outputs.plateau_count }}
+          OUT_TAU: ${{ steps.pass_case.outputs.kendall_tau }}
+          OUT_TOP1: ${{ steps.pass_case.outputs.top1_preserved }}
+        run: |
+          set -euo pipefail
+          test "$OUT_STATUS" = "pass"
+          test "$OUT_PASSED" = "true"
+          test "$OUT_VIOLATIONS" = "0"
+          test "$OUT_PLATEAUS" = "0"
+          test "$OUT_TAU" = "1.000000"
+          test "$OUT_TOP1" = "true"
+
+      - id: fail_warn_case
+        name: Run action on failing fixture in warn-only mode
+        uses: ./
+        with:
+          audit-json: ${{ runner.temp }}/fail.json
+          fail-on-violation: "false"
+
+      - name: Verify failing fixture warn-only outputs
+        shell: bash
+        env:
+          OUT_STATUS: ${{ steps.fail_warn_case.outputs.status }}
+          OUT_PASSED: ${{ steps.fail_warn_case.outputs.passed }}
+          OUT_VIOLATIONS: ${{ steps.fail_warn_case.outputs.monotonicity_violations }}
+          OUT_PLATEAUS: ${{ steps.fail_warn_case.outputs.plateau_count }}
+          OUT_TOP1: ${{ steps.fail_warn_case.outputs.top1_preserved }}
+        run: |
+          set -euo pipefail
+          test "$OUT_STATUS" = "fail"
+          test "$OUT_PASSED" = "false"
+          test "$OUT_VIOLATIONS" = "1"
+          test "$OUT_PLATEAUS" = "1"
+          test "$OUT_TOP1" = "false"
+
+      - id: fail_strict_case
+        name: Run action on failing fixture with fail-on-violation enabled
+        uses: ./
+        continue-on-error: true
+        with:
+          audit-json: ${{ runner.temp }}/fail.json
+          fail-on-violation: "true"
+
+      - name: Verify strict failure outcome and exit code 1
+        shell: bash
+        env:
+          STRICT_OUTCOME: ${{ steps.fail_strict_case.outcome }}
+          STRICT_STATUS: ${{ steps.fail_strict_case.outputs.status }}
+          STRICT_PASSED: ${{ steps.fail_strict_case.outputs.passed }}
+        run: |
+          set -euo pipefail
+          test "$STRICT_OUTCOME" = "failure"
+          test "$STRICT_STATUS" = "fail"
+          test "$STRICT_PASSED" = "false"
+          set +e
+          PYTHONPATH="$PWD/src" python3 -m sciml_precision_audit.cli --audit-json "$RUNNER_TEMP/fail.json" --fail-on-violation
+          rc=$?
+          set -e
+          test "$rc" -eq 1

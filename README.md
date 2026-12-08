@@ -62,6 +62,66 @@ Run a live Hugging Face checkpoint audit on `facebook/esm2_t6_8M_UR50D` (Human U
 sciml-audit --preset esm2-8m
 ```
 
+## GitHub Action
+
+You can run the invariant gate directly in GitHub Actions without installing PyTorch by passing a JSON file with your fp32 and quantized predictions:
+
+```yaml
+- name: Audit quantized surrogate invariants
+  id: precision_gate
+  uses: zuhalsicim/sciml-precision-audit@v0
+  with:
+    audit-json: artifacts/surrogate_audit.json
+    max-monotonicity-violations: "0"
+    max-plateaus: "0"
+    min-kendall-tau: "0.95"
+    require-top1: "true"
+    fail-on-violation: "true"
+```
+
+### Input JSON Format
+
+Provide `sweep`, `ranking`, or both. Optional keys `expected_direction` (`"increasing"` or `"decreasing"`), `flat_tol` (default `1e-9`), and `lower_is_better` (default `true`) override defaults per section.
+
+```json
+{
+  "sweep": {
+    "x": [0.68, 0.72, 0.76, 0.80],
+    "fp32": [0.012, 0.018, 0.031, 0.054],
+    "quantized": [0.0125, 0.0185, 0.0315, 0.0545]
+  },
+  "ranking": {
+    "fp32": [0.10, 0.20, 0.30, 0.40],
+    "quantized": [0.11, 0.21, 0.31, 0.41]
+  }
+}
+```
+
+### Action Inputs
+
+| Input | Default | Description |
+| --- | --- | --- |
+| `audit-json` | `""` | Path to the JSON file with `sweep` and/or `ranking` arrays (required when `mode` is `json`). |
+| `mode` | `json` | `json` (pure Python, no PyTorch) or `demo` (runs the built-in PyTorch surrogate demo). |
+| `max-monotonicity-violations` | `"0"` | Maximum allowed direction reversals on the sweep. |
+| `max-plateaus` | `"0"` | Maximum allowed zero-step plateaus on the sweep. |
+| `max-drift` | `""` | Optional upper limit on pointwise absolute drift on the sweep. |
+| `min-kendall-tau` | `"0.95"` | Minimum required tie-adjusted Kendall tau-b for ranking fidelity. |
+| `require-top1` | `"true"` | Require the candidate top-1 item to match the fp32 reference. |
+| `fail-on-violation` | `"true"` | Exit non-zero when any threshold fails. |
+
+### Action Outputs
+
+| Output | Description |
+| --- | --- |
+| `status` | `pass` or `fail`. |
+| `passed` | `true` or `false`. |
+| `monotonicity_violations` | Sweep monotonicity violation count (empty if no sweep was audited). |
+| `plateau_count` | Sweep zero-step plateau count (empty if no sweep was audited). |
+| `kendall_tau` | Tie-adjusted Kendall tau-b (empty if no ranking was audited). |
+| `top1_preserved` | `true` or `false` (empty if no ranking was audited). |
+| `summary` | Single-line summary of the gate outcome. |
+
 ## API Reference
 
 ### `sweep_monotonicity_audit(x_grid, y_ref, y_cand, expected_direction="increasing", flat_tol=1e-9)`

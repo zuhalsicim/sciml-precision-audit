@@ -9,7 +9,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-VALID_QUANTIZATION_MODES = ("weight_only", "dynamic")
+from ._constants import VALID_QUANTIZATION_MODES
+
 INT8_BOUND = 127
 
 

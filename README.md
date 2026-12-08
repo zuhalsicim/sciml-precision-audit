@@ -1,6 +1,7 @@
 # sciml-precision-audit
 
 <p>
+  <a href="https://github.com/marketplace/actions/sciml-precision-audit-gate"><img src="https://img.shields.io/badge/GitHub%20Marketplace-SciML%20Precision%20Audit%20Gate-blue?logo=github" alt="GitHub Marketplace"></a>
   <a href="https://pypi.org/project/sciml-precision-audit/"><img src="https://img.shields.io/pypi/v/sciml-precision-audit" alt="PyPI"></a>
   <a href="https://github.com/zuhalsicim/sciml-precision-audit/actions/workflows/ci.yml"><img src="https://github.com/zuhalsicim/sciml-precision-audit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://doi.org/10.5281/zenodo.24952426"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24952426.svg" alt="DOI"></a>

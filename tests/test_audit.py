@@ -348,7 +348,7 @@ def test_cli_demo_in_process_and_subprocess(capsys: pytest.CaptureFixture[str]) 
 
 
 def test_version_and_canonical_esm2_panel_integrity() -> None:
-    assert __version__ == "0.2.0"
+    assert __version__ == "0.2.1"
     assert len(ESM2_CANONICAL_PANEL) == 2
     assert len(ESM2_CANONICAL_PANEL[0].sequence) == 76
     assert len(ESM2_CANONICAL_PANEL[1].sequence) == 30

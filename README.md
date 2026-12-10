@@ -192,7 +192,7 @@ Metadata is provided in [CITATION.cff](CITATION.cff) (ORCID: `0009-0008-0228-328
 
 ## License
 
-MIT License. Copyright (c) 2026 Zuhal Karadavut.
+Apache-2.0 License. Copyright (c) 2026 Zuhal Karadavut.
 
 ## Related Verification & Scientific Computing Suites
 

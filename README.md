@@ -1,19 +1,24 @@
 # sciml-precision-audit
 
+**6 linear layers out of 139 broke quantized AeroTransformer (48 of 54 drag-rise steps collapsed flat).** Find which layer group breaks physical invariants under quantization, and keep only that prefix in `fp32`.
+
+<p align="center">
+  <a href="https://zuhalsicimkaradavut.com/blog/aerotransformer-precision-audit/"><img src="docs/aerotransformer-hero.png" alt="AeroTransformer transonic drag-rise collapse in int8 dynamic and layer-group attribution isolating 63.4 drag counts to 6 c_embedder linear layers" width="100%"></a>
+</p>
+
 <p>
-  <a href="https://github.com/marketplace/actions/sciml-precision-audit-gate"><img src="https://img.shields.io/badge/GitHub%20Marketplace-SciML%20Precision%20Audit%20Gate-blue?logo=github" alt="GitHub Marketplace"></a>
   <a href="https://pypi.org/project/sciml-precision-audit/"><img src="https://img.shields.io/pypi/v/sciml-precision-audit" alt="PyPI"></a>
   <a href="https://github.com/zuhalsicim/sciml-precision-audit/actions/workflows/ci.yml"><img src="https://github.com/zuhalsicim/sciml-precision-audit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://doi.org/10.5281/zenodo.24952426"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24952426.svg" alt="DOI"></a>
-  <a href="https://doi.org/10.5281/zenodo.24952062"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24952062.svg" alt="Preprint DOI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-1B6B73.svg" alt="License: Apache-2.0"></a>
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-1B6B73.svg" alt="Python 3.10+"></a>
-  <a href="https://zuhalsicimkaradavut.com"><img src="https://img.shields.io/badge/Author-zuhalsicimkaradavut.com-2C3E50.svg" alt="Author"></a>
 </p>
 
-Numerical invariant auditing, layer-group quantization attribution, and selective fp32 guarding for PyTorch scientific machine learning surrogates.
+```bash
+pip install sciml-precision-audit
+sciml-audit --demo
+```
 
-Pointwise metrics such as global MAE can look small while a quantized physics surrogate collapses fine coordinate sweeps into flat staircase plateaus or inverts design rankings. `sciml-precision-audit` measures those physical failures directly, isolates which submodule group causes the drift, and keeps only that sensitive prefix in fp32 while quantizing the rest of the network.
+Pointwise metrics such as global MAE can look small while a quantized physics surrogate collapses fine coordinate sweeps into flat staircase plateaus or inverts design rankings. `sciml-precision-audit` measures those physical failures directly, isolates which submodule group causes the drift, and keeps only that sensitive prefix in fp32 while quantizing the rest of the network. Also available as a [GitHub Marketplace Action](https://github.com/marketplace/actions/sciml-precision-audit-gate), with full write-ups for [AeroTransformer](https://zuhalsicimkaradavut.com/blog/aerotransformer-precision-audit/), [ESM-2](https://zuhalsicimkaradavut.com/blog/esm2-precision-audit/), and the [5-domain preprint](https://doi.org/10.5281/zenodo.24952062).
 
 ## Installation
 

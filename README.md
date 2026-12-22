@@ -148,7 +148,7 @@ Provide `sweep`, `ranking`, or both. Optional keys `expected_direction` (`"incre
 | `max-plateaus` | `"0"` | Maximum allowed zero-step plateaus on the sweep. |
 | `max-drift` | `""` | Optional upper limit on pointwise absolute drift on the sweep. |
 | `min-kendall-tau` | `"0.95"` | Minimum required tie-adjusted Kendall tau-b for ranking fidelity. |
-| `require-top1` | `"true"` | Require the candidate top-1 item to match the fp32 reference. |
+| `require-top1` | `"true"` | Require every item the candidate ranks first to also be ranked first by the fp32 reference. A new tie at the top fails; keeping only some of several tied winners passes. |
 | `fail-on-violation` | `"true"` | Exit non-zero when any threshold fails. |
 
 ### Action Outputs

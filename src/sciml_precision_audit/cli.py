@@ -116,7 +116,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--require-top1",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="Require the candidate top-1 ranked item to match the fp32 reference (default: enabled).",
+        help=(
+            "Require every item the candidate ranks first to also be ranked first by the fp32 reference "
+            "(default: enabled). A new tie at the top fails; keeping only some of several tied winners passes."
+        ),
     )
     parser.add_argument(
         "--json",

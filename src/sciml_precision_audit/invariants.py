@@ -219,6 +219,9 @@ def ranking_fidelity_audit(
 
     Returns:
         ``RankingFidelityReport`` with exact rank correlation and inversion statistics.
+        ``top1_preserved`` is True when every item the candidate ranks first is also
+        ranked first by the reference: a new tie at the top makes it False, keeping
+        only some of several tied winners leaves it True.
     """
     ref = _to_float_list(ref_scores, "ref_scores")
     cand = _to_float_list(cand_scores, "cand_scores")

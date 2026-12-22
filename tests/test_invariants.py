@@ -54,3 +54,13 @@ def test_ranking_fidelity_constant_collapse() -> None:
     assert report.kendall_tau_b == 0.0
     assert report.spearman_rho == 0.0
     assert report.top1_preserved is False
+
+
+def test_ranking_fidelity_top1_fails_on_new_tie_at_the_top() -> None:
+    report = ranking_fidelity_audit([1.0, 2.0, 3.0], [1.0, 1.0, 3.0], lower_is_better=True)
+    assert report.top1_preserved is False
+
+
+def test_ranking_fidelity_top1_passes_when_one_of_two_tied_winners_is_kept() -> None:
+    report = ranking_fidelity_audit([1.0, 1.0, 3.0], [1.0, 2.0, 3.0], lower_is_better=True)
+    assert report.top1_preserved is True

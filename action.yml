@@ -31,7 +31,7 @@ inputs:
     required: false
     default: "0.95"
   require-top1:
-    description: "Require the candidate top-1 ranked item to match the fp32 reference (true or false)."
+    description: "Require every item the candidate ranks first to also be ranked first by the fp32 reference (true or false). A new tie at the top fails; keeping only some of several tied winners passes."
     required: false
     default: "true"
   fail-on-violation:

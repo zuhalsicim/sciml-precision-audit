@@ -21,7 +21,7 @@ Pointwise metrics such as global MAE can look small while a quantized physics or
 
 **Install:** `pip install sciml-precision-audit` · **Browser WASM checks:** [Invaria Interactive Lab](https://zuhalsicimkaradavut.com/invaria/) · **Visual trace debugger:** [PhysDeck (`v1.2.0`)](https://zuhalsicimkaradavut.com/physdeck/) · **Write-ups:** [AeroTransformer](https://zuhalsicimkaradavut.com/blog/aerotransformer-precision-audit/) · [ESM-2](https://zuhalsicimkaradavut.com/blog/esm2-precision-audit/)
 
-## Where teams use this
+## What it is for
 
 - **Aerodynamic and CFD surrogate deployment:** Catch transonic Mach or angle-of-attack sweeps collapsing into zero-step int8 staircase plateaus when unnormalized physical coordinates share an embedding layer, and keep only the conditioning prefix in `fp32`.
 - **Protein foundation-model compression:** Audit `facebook/esm2_t6_8M_UR50D` and similar checkpoints where full `W8A8` quantization leaves masked pseudo-perplexity nearly unchanged while degrading long-range Top-L contact Jaccard and missense mutation rankings.

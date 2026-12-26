@@ -105,6 +105,8 @@ Run a live Hugging Face checkpoint audit on `facebook/esm2_t6_8M_UR50D` (Human U
 sciml-audit --preset esm2-8m
 ```
 
+For single-card Blackwell (`NVIDIA RTX PRO 6000`, `sm_120`) measurements scaling from `ESM-2 650M` and `3B` up to `15B` (`48` layers, `56` UniProt missense mutations) alongside all-atom 3D `ESMFold` (`facebook/esmfold_v1`) Kabsch `C-alpha` RMSD and overconfident `pLDDT` drift under `W8A8 INT8` versus `FP8 E4M3`, see [docs/blackwell-esm2-15b-and-esmfold3d.md](docs/blackwell-esm2-15b-and-esmfold3d.md) and [docs/artifacts/blackwell_esm2_15b_and_esmfold3d.json](docs/artifacts/blackwell_esm2_15b_and_esmfold3d.json).
+
 ## GitHub Action
 
 Run the invariant gate directly in GitHub Actions without installing PyTorch by passing a JSON file with your `fp32` and quantized predictions:

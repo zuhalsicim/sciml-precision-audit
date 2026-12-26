@@ -1,0 +1,941 @@
+{
+  "license": "Apache-2.0",
+  "author": "Zuhal Karadavut",
+  "esm2_650m_and_3b_blackwell": {
+    "suite": "B_biomolecular_precision_and_stereochemistry",
+    "mode": "blackwell-96gb",
+    "hardware": {
+      "hostname": "r-zuhalsicim-h200-zerogpu-suite-runner-01y2d08b-8ea6f-pmqvp",
+      "os_platform": "Linux 6.18.65-135.196.amzn2023.x86_64 (x86_64)",
+      "python_version": "3.12.12",
+      "torch_version": "2.13.0+cu130",
+      "cuda_available": true,
+      "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "compute_capability": "12.0",
+      "total_vram_gb": 47.375,
+      "free_vram_gb": 46.955,
+      "free_disk_gb": 1716.967,
+      "bf16_supported": true,
+      "fp8_supported": true
+    },
+    "n_proteins": 7,
+    "n_mutations": 56,
+    "models": {
+      "facebook/esm2_t33_650M_UR50D": {
+        "n_parameters": 651043254,
+        "n_layers": 33,
+        "reference_regime": "fp32",
+        "regimes": {
+          "fp32": {
+            "all_finite": true,
+            "elapsed_sec": 1.058,
+            "logit_rel_l2": 0.0,
+            "mutation_kendall_tau": 1.0,
+            "mutation_spearman_rho": 1.0,
+            "pairwise_inversions": 0,
+            "pairwise_inversion_rate": 0.0,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 1.0,
+            "contact_05_flip_rate_mean": 0.0,
+            "max_layer_outlier_to_rms_ratio": 70.4468,
+            "min_layer_cosine_vs_fp32": 1.000016,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.0,
+              "all_atom_kabsch_rmsd_angstrom": 0.0,
+              "chiral_volume_min": 1.64525,
+              "chiral_volume_mean": 1.64525,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.0
+            },
+            "vram_gb": {
+              "allocated_gb": 2.521,
+              "reserved_gb": 3.0039,
+              "peak_allocated_gb": 2.6773
+            }
+          },
+          "bf16": {
+            "all_finite": true,
+            "elapsed_sec": 0.8016,
+            "logit_rel_l2": 0.0047,
+            "mutation_kendall_tau": 0.994805,
+            "mutation_spearman_rho": 0.999727,
+            "pairwise_inversions": 4,
+            "pairwise_inversion_rate": 0.002597,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.987463,
+            "contact_05_flip_rate_mean": 0.0,
+            "max_layer_outlier_to_rms_ratio": 70.4681,
+            "min_layer_cosine_vs_fp32": 0.999808,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.009271,
+              "all_atom_kabsch_rmsd_angstrom": 0.010182,
+              "chiral_volume_min": 1.64276,
+              "chiral_volume_mean": 1.64617,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.17654
+            },
+            "vram_gb": {
+              "allocated_gb": 2.5212,
+              "reserved_gb": 4.1094,
+              "peak_allocated_gb": 3.8396
+            }
+          },
+          "fp16": {
+            "all_finite": true,
+            "elapsed_sec": 0.8963,
+            "logit_rel_l2": 0.000608,
+            "mutation_kendall_tau": 1.0,
+            "mutation_spearman_rho": 1.0,
+            "pairwise_inversions": 0,
+            "pairwise_inversion_rate": 0.0,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 1.0,
+            "contact_05_flip_rate_mean": 0.0,
+            "max_layer_outlier_to_rms_ratio": 70.4504,
+            "min_layer_cosine_vs_fp32": 1.000011,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.001229,
+              "all_atom_kabsch_rmsd_angstrom": 0.001346,
+              "chiral_volume_min": 1.64457,
+              "chiral_volume_mean": 1.64514,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.02129
+            },
+            "vram_gb": {
+              "allocated_gb": 2.5212,
+              "reserved_gb": 4.1094,
+              "peak_allocated_gb": 3.8515
+            }
+          },
+          "fp8_e4m3": {
+            "all_finite": true,
+            "elapsed_sec": 1.5618,
+            "logit_rel_l2": 0.022355,
+            "mutation_kendall_tau": 0.936364,
+            "mutation_spearman_rho": 0.988517,
+            "pairwise_inversions": 49,
+            "pairwise_inversion_rate": 0.031818,
+            "mutation_sign_flips": 3,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.888544,
+            "contact_05_flip_rate_mean": 0.000665,
+            "max_layer_outlier_to_rms_ratio": 70.4028,
+            "min_layer_cosine_vs_fp32": 0.994261,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.049981,
+              "all_atom_kabsch_rmsd_angstrom": 0.054791,
+              "chiral_volume_min": 1.61521,
+              "chiral_volume_mean": 1.64627,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.88977
+            },
+            "vram_gb": {
+              "allocated_gb": 2.5212,
+              "reserved_gb": 4.2734,
+              "peak_allocated_gb": 3.8515
+            }
+          },
+          "w8a16_int8": {
+            "all_finite": true,
+            "elapsed_sec": 0.6921,
+            "logit_rel_l2": 0.008487,
+            "mutation_kendall_tau": 0.988312,
+            "mutation_spearman_rho": 0.999316,
+            "pairwise_inversions": 9,
+            "pairwise_inversion_rate": 0.005844,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.969151,
+            "contact_05_flip_rate_mean": 0.000104,
+            "max_layer_outlier_to_rms_ratio": 70.4369,
+            "min_layer_cosine_vs_fp32": 0.999517,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.01596,
+              "all_atom_kabsch_rmsd_angstrom": 0.017514,
+              "chiral_volume_min": 1.63454,
+              "chiral_volume_mean": 1.64415,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.28776
+            },
+            "vram_gb": {
+              "allocated_gb": 2.5212,
+              "reserved_gb": 4.2734,
+              "peak_allocated_gb": 3.8515
+            }
+          },
+          "w8a8_int8": {
+            "all_finite": true,
+            "elapsed_sec": 0.9553,
+            "logit_rel_l2": 0.030759,
+            "mutation_kendall_tau": 0.941558,
+            "mutation_spearman_rho": 0.990294,
+            "pairwise_inversions": 45,
+            "pairwise_inversion_rate": 0.029221,
+            "mutation_sign_flips": 1,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.871104,
+            "contact_05_flip_rate_mean": 0.00019,
+            "max_layer_outlier_to_rms_ratio": 69.8952,
+            "min_layer_cosine_vs_fp32": 0.993006,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.056311,
+              "all_atom_kabsch_rmsd_angstrom": 0.061698,
+              "chiral_volume_min": 1.61862,
+              "chiral_volume_mean": 1.64677,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 1.00421
+            },
+            "vram_gb": {
+              "allocated_gb": 2.5212,
+              "reserved_gb": 4.2734,
+              "peak_allocated_gb": 3.8515
+            }
+          },
+          "w8a8_surgical_guard": {
+            "all_finite": true,
+            "elapsed_sec": 0.9498,
+            "logit_rel_l2": 0.028531,
+            "mutation_kendall_tau": 0.944156,
+            "mutation_spearman_rho": 0.990499,
+            "pairwise_inversions": 43,
+            "pairwise_inversion_rate": 0.027922,
+            "mutation_sign_flips": 1,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.877716,
+            "contact_05_flip_rate_mean": 0.00019,
+            "max_layer_outlier_to_rms_ratio": 69.8952,
+            "min_layer_cosine_vs_fp32": 0.993006,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.056311,
+              "all_atom_kabsch_rmsd_angstrom": 0.061698,
+              "chiral_volume_min": 1.61862,
+              "chiral_volume_mean": 1.64677,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 1.00421
+            },
+            "vram_gb": {
+              "allocated_gb": 2.5212,
+              "reserved_gb": 4.2734,
+              "peak_allocated_gb": 3.8515
+            }
+          }
+        }
+      },
+      "facebook/esm2_t36_3B_UR50D": {
+        "n_parameters": 2839005634,
+        "n_layers": 36,
+        "reference_regime": "fp32",
+        "regimes": {
+          "fp32": {
+            "all_finite": true,
+            "elapsed_sec": 2.3898,
+            "logit_rel_l2": 0.0,
+            "mutation_kendall_tau": 1.0,
+            "mutation_spearman_rho": 1.0,
+            "pairwise_inversions": 0,
+            "pairwise_inversion_rate": 0.0,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 1.0,
+            "contact_05_flip_rate_mean": 0.0,
+            "max_layer_outlier_to_rms_ratio": 115.0581,
+            "min_layer_cosine_vs_fp32": 1.000014,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.0,
+              "all_atom_kabsch_rmsd_angstrom": 0.0,
+              "chiral_volume_min": 1.64525,
+              "chiral_volume_mean": 1.64525,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.0
+            },
+            "vram_gb": {
+              "allocated_gb": 10.749,
+              "reserved_gb": 11.4941,
+              "peak_allocated_gb": 11.0899
+            }
+          },
+          "bf16": {
+            "all_finite": true,
+            "elapsed_sec": 1.1768,
+            "logit_rel_l2": 0.004661,
+            "mutation_kendall_tau": 0.992208,
+            "mutation_spearman_rho": 0.999522,
+            "pairwise_inversions": 6,
+            "pairwise_inversion_rate": 0.003896,
+            "mutation_sign_flips": 1,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.962296,
+            "contact_05_flip_rate_mean": 0.000152,
+            "max_layer_outlier_to_rms_ratio": 114.6338,
+            "min_layer_cosine_vs_fp32": 0.999818,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.005799,
+              "all_atom_kabsch_rmsd_angstrom": 0.006357,
+              "chiral_volume_min": 1.64286,
+              "chiral_volume_mean": 1.6457,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.10564
+            },
+            "vram_gb": {
+              "allocated_gb": 10.7493,
+              "reserved_gb": 16.6641,
+              "peak_allocated_gb": 16.2451
+            }
+          },
+          "fp16": {
+            "all_finite": true,
+            "elapsed_sec": 1.2076,
+            "logit_rel_l2": 0.000727,
+            "mutation_kendall_tau": 1.0,
+            "mutation_spearman_rho": 1.0,
+            "pairwise_inversions": 0,
+            "pairwise_inversion_rate": 0.0,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.994021,
+            "contact_05_flip_rate_mean": 4.9e-05,
+            "max_layer_outlier_to_rms_ratio": 114.8656,
+            "min_layer_cosine_vs_fp32": 0.999986,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.000871,
+              "all_atom_kabsch_rmsd_angstrom": 0.000958,
+              "chiral_volume_min": 1.64488,
+              "chiral_volume_mean": 1.64528,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.0172
+            },
+            "vram_gb": {
+              "allocated_gb": 10.7493,
+              "reserved_gb": 16.7617,
+              "peak_allocated_gb": 16.2451
+            }
+          },
+          "fp8_e4m3": {
+            "all_finite": true,
+            "elapsed_sec": 3.018,
+            "logit_rel_l2": 0.025173,
+            "mutation_kendall_tau": 0.967532,
+            "mutation_spearman_rho": 0.997129,
+            "pairwise_inversions": 25,
+            "pairwise_inversion_rate": 0.016234,
+            "mutation_sign_flips": 1,
+            "top10_destabilizing_jaccard": 0.8182,
+            "contact_top_L_jaccard_mean": 0.901473,
+            "contact_05_flip_rate_mean": 0.000211,
+            "max_layer_outlier_to_rms_ratio": 113.7919,
+            "min_layer_cosine_vs_fp32": 0.996126,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.025261,
+              "all_atom_kabsch_rmsd_angstrom": 0.027685,
+              "chiral_volume_min": 1.633,
+              "chiral_volume_mean": 1.64414,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.43307
+            },
+            "vram_gb": {
+              "allocated_gb": 10.7493,
+              "reserved_gb": 17.1426,
+              "peak_allocated_gb": 16.2451
+            }
+          },
+          "w8a16_int8": {
+            "all_finite": true,
+            "elapsed_sec": 1.1698,
+            "logit_rel_l2": 0.007962,
+            "mutation_kendall_tau": 0.990909,
+            "mutation_spearman_rho": 0.999453,
+            "pairwise_inversions": 7,
+            "pairwise_inversion_rate": 0.004545,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.95713,
+            "contact_05_flip_rate_mean": 0.000104,
+            "max_layer_outlier_to_rms_ratio": 114.428,
+            "min_layer_cosine_vs_fp32": 0.999664,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.0094,
+              "all_atom_kabsch_rmsd_angstrom": 0.010381,
+              "chiral_volume_min": 1.63814,
+              "chiral_volume_mean": 1.64667,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.17493
+            },
+            "vram_gb": {
+              "allocated_gb": 10.7493,
+              "reserved_gb": 17.1426,
+              "peak_allocated_gb": 16.2461
+            }
+          },
+          "w8a8_int8": {
+            "all_finite": true,
+            "elapsed_sec": 2.3428,
+            "logit_rel_l2": 0.047536,
+            "mutation_kendall_tau": 0.92987,
+            "mutation_spearman_rho": 0.989542,
+            "pairwise_inversions": 54,
+            "pairwise_inversion_rate": 0.035065,
+            "mutation_sign_flips": 4,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.743317,
+            "contact_05_flip_rate_mean": 0.000601,
+            "max_layer_outlier_to_rms_ratio": 114.944,
+            "min_layer_cosine_vs_fp32": 0.903354,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.042195,
+              "all_atom_kabsch_rmsd_angstrom": 0.046311,
+              "chiral_volume_min": 1.60713,
+              "chiral_volume_mean": 1.64744,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.75692
+            },
+            "vram_gb": {
+              "allocated_gb": 10.7493,
+              "reserved_gb": 17.1426,
+              "peak_allocated_gb": 16.2461
+            }
+          },
+          "w8a8_surgical_guard": {
+            "all_finite": true,
+            "elapsed_sec": 2.265,
+            "logit_rel_l2": 0.042318,
+            "mutation_kendall_tau": 0.942857,
+            "mutation_spearman_rho": 0.991661,
+            "pairwise_inversions": 44,
+            "pairwise_inversion_rate": 0.028571,
+            "mutation_sign_flips": 4,
+            "top10_destabilizing_jaccard": 0.8182,
+            "contact_top_L_jaccard_mean": 0.743546,
+            "contact_05_flip_rate_mean": 0.000601,
+            "max_layer_outlier_to_rms_ratio": 114.944,
+            "min_layer_cosine_vs_fp32": 0.903354,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.042195,
+              "all_atom_kabsch_rmsd_angstrom": 0.046311,
+              "chiral_volume_min": 1.60713,
+              "chiral_volume_mean": 1.64744,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.75692
+            },
+            "vram_gb": {
+              "allocated_gb": 10.7493,
+              "reserved_gb": 17.1426,
+              "peak_allocated_gb": 16.2461
+            }
+          }
+        }
+      }
+    }
+  },
+  "esm2_15b_blackwell": {
+    "suite": "B_biomolecular_precision_and_stereochemistry",
+    "mode": "blackwell-96gb",
+    "hardware": {
+      "hostname": "r-zuhalsicim-blackwell-heavy-tier-runner-lcj4jc2g-d7516-jqmcf",
+      "os_platform": "Linux 6.18.65-135.196.amzn2023.x86_64 (x86_64)",
+      "python_version": "3.12.12",
+      "torch_version": "2.13.0+cu130",
+      "cuda_available": true,
+      "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "compute_capability": "12.0",
+      "total_vram_gb": 47.375,
+      "free_vram_gb": 46.955,
+      "free_disk_gb": 1459.892,
+      "bf16_supported": true,
+      "fp8_supported": true
+    },
+    "n_proteins": 7,
+    "n_mutations": 56,
+    "models": {
+      "facebook/esm2_t48_15B_UR50D": {
+        "n_parameters": 15129100194,
+        "n_layers": 48,
+        "reference_regime": "bf16",
+        "regimes": {
+          "bf16": {
+            "all_finite": true,
+            "elapsed_sec": 3.1037,
+            "logit_rel_l2": 0.0,
+            "mutation_kendall_tau": 1.0,
+            "mutation_spearman_rho": 1.0,
+            "pairwise_inversions": 0,
+            "pairwise_inversion_rate": 0.0,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 1.0,
+            "contact_05_flip_rate_mean": 0.0,
+            "max_layer_outlier_to_rms_ratio": 171.2349,
+            "min_layer_cosine_vs_fp32": 0.999921,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.0,
+              "all_atom_kabsch_rmsd_angstrom": 0.0,
+              "chiral_volume_min": 1.64525,
+              "chiral_volume_mean": 1.64525,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.0
+            },
+            "vram_gb": {
+              "allocated_gb": 28.2114,
+              "reserved_gb": 29.2578,
+              "peak_allocated_gb": 28.6228
+            }
+          },
+          "fp16": {
+            "all_finite": true,
+            "elapsed_sec": 3.8752,
+            "logit_rel_l2": 0.026092,
+            "mutation_kendall_tau": 0.971429,
+            "mutation_spearman_rho": 0.997471,
+            "pairwise_inversions": 22,
+            "pairwise_inversion_rate": 0.014286,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.888877,
+            "contact_05_flip_rate_mean": 4.9e-05,
+            "max_layer_outlier_to_rms_ratio": 172.1308,
+            "min_layer_cosine_vs_fp32": 0.970265,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.014057,
+              "all_atom_kabsch_rmsd_angstrom": 0.015394,
+              "chiral_volume_min": 1.63673,
+              "chiral_volume_mean": 1.64493,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.24085
+            },
+            "vram_gb": {
+              "allocated_gb": 28.2117,
+              "reserved_gb": 29.4531,
+              "peak_allocated_gb": 28.7822
+            }
+          },
+          "fp8_e4m3": {
+            "all_finite": true,
+            "elapsed_sec": 5.312,
+            "logit_rel_l2": 0.023233,
+            "mutation_kendall_tau": 0.964599,
+            "mutation_spearman_rho": 0.996292,
+            "pairwise_inversions": 27,
+            "pairwise_inversion_rate": 0.017532,
+            "mutation_sign_flips": 1,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.912604,
+            "contact_05_flip_rate_mean": 0.000135,
+            "max_layer_outlier_to_rms_ratio": 171.6615,
+            "min_layer_cosine_vs_fp32": 0.997751,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.037878,
+              "all_atom_kabsch_rmsd_angstrom": 0.041471,
+              "chiral_volume_min": 1.61985,
+              "chiral_volume_mean": 1.64519,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.70041
+            },
+            "vram_gb": {
+              "allocated_gb": 28.2117,
+              "reserved_gb": 31.1133,
+              "peak_allocated_gb": 29.9697
+            }
+          },
+          "w8a16_int8": {
+            "all_finite": true,
+            "elapsed_sec": 2.8733,
+            "logit_rel_l2": 0.008252,
+            "mutation_kendall_tau": 0.990909,
+            "mutation_spearman_rho": 0.999453,
+            "pairwise_inversions": 7,
+            "pairwise_inversion_rate": 0.004545,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.952056,
+            "contact_05_flip_rate_mean": 4.9e-05,
+            "max_layer_outlier_to_rms_ratio": 171.9398,
+            "min_layer_cosine_vs_fp32": 0.999603,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.014358,
+              "all_atom_kabsch_rmsd_angstrom": 0.015759,
+              "chiral_volume_min": 1.63626,
+              "chiral_volume_mean": 1.64349,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.26173
+            },
+            "vram_gb": {
+              "allocated_gb": 28.2117,
+              "reserved_gb": 31.1133,
+              "peak_allocated_gb": 29.9697
+            }
+          },
+          "w8a8_int8": {
+            "all_finite": true,
+            "elapsed_sec": 3.5893,
+            "logit_rel_l2": 0.028297,
+            "mutation_kendall_tau": 0.959065,
+            "mutation_spearman_rho": 0.996309,
+            "pairwise_inversions": 31,
+            "pairwise_inversion_rate": 0.02013,
+            "mutation_sign_flips": 1,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.87817,
+            "contact_05_flip_rate_mean": 0.000135,
+            "max_layer_outlier_to_rms_ratio": 170.6217,
+            "min_layer_cosine_vs_fp32": 0.979426,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.04037,
+              "all_atom_kabsch_rmsd_angstrom": 0.04429,
+              "chiral_volume_min": 1.61785,
+              "chiral_volume_mean": 1.64833,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.704
+            },
+            "vram_gb": {
+              "allocated_gb": 28.2117,
+              "reserved_gb": 31.1133,
+              "peak_allocated_gb": 29.9697
+            }
+          },
+          "w8a8_surgical_guard": {
+            "all_finite": true,
+            "elapsed_sec": 3.5708,
+            "logit_rel_l2": 0.027639,
+            "mutation_kendall_tau": 0.960026,
+            "mutation_spearman_rho": 0.996223,
+            "pairwise_inversions": 30,
+            "pairwise_inversion_rate": 0.019481,
+            "mutation_sign_flips": 0,
+            "top10_destabilizing_jaccard": 1.0,
+            "contact_top_L_jaccard_mean": 0.889093,
+            "contact_05_flip_rate_mean": 0.000135,
+            "max_layer_outlier_to_rms_ratio": 170.6217,
+            "min_layer_cosine_vs_fp32": 0.979426,
+            "stereochemistry_3d_gate": {
+              "all_finite": true,
+              "n_residues": 32,
+              "ca_kabsch_rmsd_angstrom": 0.04037,
+              "all_atom_kabsch_rmsd_angstrom": 0.04429,
+              "chiral_volume_min": 1.61785,
+              "chiral_volume_mean": 1.64833,
+              "d_chiral_mirror_flips": 0,
+              "engh_huber_bond_violations": 0,
+              "steric_clashes": 0,
+              "so3_frame_violations": 0,
+              "max_so3_gram_err": 0.0,
+              "gate_passed": true,
+              "plddt_equiv_drift": 0.704
+            },
+            "vram_gb": {
+              "allocated_gb": 28.2117,
+              "reserved_gb": 31.1133,
+              "peak_allocated_gb": 29.9697
+            }
+          }
+        }
+      }
+    }
+  },
+  "esmfold_3d_all_atom_cuda": {
+    "model_id": "facebook/esmfold_v1",
+    "regimes": {
+      "fp32": {
+        "all_finite": true,
+        "elapsed_sec": 5.604,
+        "vram_gb": {
+          "allocated_gb": 13.1603,
+          "reserved_gb": 13.3047,
+          "peak_allocated_gb": 13.2268
+        },
+        "proteins": {
+          "Human_Ubiquitin": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.0,
+            "mean_ca_plddt": 0.90476,
+            "plddt_abs_drift": 0.0,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          },
+          "Human_p53_DBD_Hotspot": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.0,
+            "mean_ca_plddt": 0.72611,
+            "plddt_abs_drift": 0.0,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          }
+        }
+      },
+      "esm_fp16_trunk_fp32": {
+        "all_finite": true,
+        "elapsed_sec": 4.462,
+        "vram_gb": {
+          "allocated_gb": 7.8843,
+          "reserved_gb": 13.291,
+          "peak_allocated_gb": 13.1518
+        },
+        "proteins": {
+          "Human_Ubiquitin": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.00583,
+            "mean_ca_plddt": 0.90474,
+            "plddt_abs_drift": 2e-05,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          },
+          "Human_p53_DBD_Hotspot": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.03688,
+            "mean_ca_plddt": 0.7262,
+            "plddt_abs_drift": 9e-05,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          }
+        }
+      },
+      "bf16": {
+        "all_finite": true,
+        "elapsed_sec": 4.963,
+        "vram_gb": {
+          "allocated_gb": 6.598,
+          "reserved_gb": 13.293,
+          "peak_allocated_gb": 6.6305
+        },
+        "proteins": {
+          "Human_Ubiquitin": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.03155,
+            "mean_ca_plddt": 0.9025,
+            "plddt_abs_drift": 0.00226,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          },
+          "Human_p53_DBD_Hotspot": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.154,
+            "mean_ca_plddt": 0.73196,
+            "plddt_abs_drift": 0.00585,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          }
+        }
+      },
+      "esm_fp8_e4m3_trunk_fp32": {
+        "all_finite": true,
+        "elapsed_sec": 4.867,
+        "vram_gb": {
+          "allocated_gb": 7.8843,
+          "reserved_gb": 13.293,
+          "peak_allocated_gb": 8.7185
+        },
+        "proteins": {
+          "Human_Ubiquitin": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.03959,
+            "mean_ca_plddt": 0.90499,
+            "plddt_abs_drift": 0.00023,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          },
+          "Human_p53_DBD_Hotspot": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.82375,
+            "mean_ca_plddt": 0.72156,
+            "plddt_abs_drift": 0.00455,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          }
+        }
+      },
+      "esm_w8a8_int8_trunk_fp32": {
+        "all_finite": true,
+        "elapsed_sec": 5.144,
+        "vram_gb": {
+          "allocated_gb": 7.8843,
+          "reserved_gb": 13.293,
+          "peak_allocated_gb": 8.157
+        },
+        "proteins": {
+          "Human_Ubiquitin": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.45479,
+            "mean_ca_plddt": 0.90518,
+            "plddt_abs_drift": 0.00042,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          },
+          "Human_p53_DBD_Hotspot": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 1.94054,
+            "mean_ca_plddt": 0.82145,
+            "plddt_abs_drift": 0.09534,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          }
+        }
+      },
+      "esm_w8a8_surgical_guard_trunk_fp32": {
+        "all_finite": true,
+        "elapsed_sec": 4.623,
+        "vram_gb": {
+          "allocated_gb": 7.8843,
+          "reserved_gb": 13.293,
+          "peak_allocated_gb": 8.157
+        },
+        "proteins": {
+          "Human_Ubiquitin": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 0.46973,
+            "mean_ca_plddt": 0.90512,
+            "plddt_abs_drift": 0.00036,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          },
+          "Human_p53_DBD_Hotspot": {
+            "all_finite": true,
+            "ca_rmsd_vs_fp32_angstrom": 1.94774,
+            "mean_ca_plddt": 0.82298,
+            "plddt_abs_drift": 0.09687,
+            "non_gly_d_chiral_flips": 0,
+            "steric_clashes": 0
+          }
+        }
+      },
+      "fp16_full_naive": {
+        "all_finite": false,
+        "failure_mechanism": "TriangularSelfAttention inf=1e9 overflows fp16 (max 65504) to +inf -> +inf*(mask-1)=NaN in ptm_logits -> openfold_utils/loss.py:103 compute_tm empty argmax IndexError",
+        "error": "IndexError: index 0 is out of bounds for dimension 0 with size 0"
+      }
+    }
+  }
+}

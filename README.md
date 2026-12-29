@@ -17,6 +17,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-1B6B73.svg" alt="License: Apache-2.0"></a>
   <a href="https://pypi.org/project/sciml-precision-audit/"><img src="https://img.shields.io/pypi/pyversions/sciml-precision-audit" alt="Python Versions"></a>
   <a href="https://zuhalsicimkaradavut.com"><img src="https://img.shields.io/badge/Author-zuhalsicimkaradavut.com-2C3E50.svg" alt="Author"></a>
+  <a href="https://codecov.io/gh/zuhalsicim/sciml-precision-audit"><img src="https://codecov.io/gh/zuhalsicim/sciml-precision-audit/graph/badge.svg" alt="Codecov"></a>
+  <a href="https://codespaces.new/zuhalsicim/sciml-precision-audit"><img src="https://img.shields.io/badge/Open_in-GitHub_Codespaces-black?logo=github" alt="Open in GitHub Codespaces"></a>
 </p>
 
 Pointwise metrics such as global MAE can look small while a quantized physics or protein surrogate collapses fine coordinate sweeps into flat staircase plateaus or inverts candidate design rankings. `sciml-precision-audit` measures those physical and ordinal failures directly, isolates which PyTorch submodule group causes the drift, and keeps only that sensitive prefix in `fp32` while quantizing the rest of the network.
